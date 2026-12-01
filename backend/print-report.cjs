@@ -16,7 +16,8 @@ async function print() {
       format: "A4",
       printBackground: true,
       displayHeaderFooter: true,
-      margin: { top: "15mm", right: "15mm", bottom: "17mm", left: "15mm" },
+      // Pages are full-bleed so chapter header bands reach the edges; the bottom margin holds the footer.
+      margin: { top: "0", right: "0", bottom: "12mm", left: "0" },
       headerTemplate: "<span></span>",
       footerTemplate: footer,
     });

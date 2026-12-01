@@ -1,36 +1,140 @@
+@page { size: A4; margin: 0 0 12mm 0 }
 * { box-sizing: border-box }
-body { font: 10pt/1.4 system-ui, sans-serif; color: #193331; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-h1, h2, h3, figure, .headline, .facts, tr { break-inside: avoid }
-h2, h3 { break-after: avoid }
-h1, h2, h3, p, figure { margin: 0 }
-h1 { font: 55pt/0.98 Georgia, serif; letter-spacing: -2pt; padding-top: 26pt; padding-bottom: 14pt }
-h2 { font: 25pt/1.2 Georgia, serif }
-h3 { font: bold 14pt/1.25 Georgia, serif; margin: 16pt 0 5pt }
-p, figcaption { color: #425551; margin-bottom: 7pt; font-size: 9pt }
-.cover { background: #17453e; padding: 23pt 25pt; color: #fff; border-top: 6pt solid #8bd4af }
-.cover p, .brand span { color: #d0e6da }
-.cover h2 { font-size: 20pt }
-.brand { font-size: 12pt; font-weight: 700; letter-spacing: 2pt }
-.brand span { font-size: 8pt; letter-spacing: 1.5pt }
-.facts { display: grid; grid-template-columns: 105pt 1fr; border-top: 1px solid #609082; margin-top: 14pt; padding-top: 10pt; gap: 3pt; font-size: 8pt }
-.chapter { break-before: page; color: #184e43; border-bottom: 2pt solid #6ba58a; padding: 0 0 9pt; margin-bottom: 12pt }
-.headline { background: #e7f2e9; display: flex; align-items: center; gap: 12pt; padding: 10pt 14pt }
-.headline strong { font: 32pt Georgia, serif }
-.summary { color: #223c35; font: 12pt/1.45 Georgia, serif; white-space: pre-line; padding: 12pt 0 0 }
-ol { columns: 2; padding-left: 20pt; font-size: 9pt; color: #355d50 }
-table { border-collapse: collapse; width: 100%; font-size: 8.1pt; }
-thead { display: table-header-group }
-th, td { text-align: left; padding: 5pt 4pt; overflow-wrap: anywhere; vertical-align: top; border-bottom: .5pt solid #d0ded7 }
-th { background: #234b42; color: white; font-size: 7.5pt }
-tbody tr:nth-child(even) { background: #f0f5f1 }
-.status { margin-left: 4pt; font: 8pt system-ui, sans-serif; color: #52675c }
-svg { display: block; width: 100%; height: auto }
-svg text { fill: #384f43; font: 10px system-ui, sans-serif }
-figure { margin: 14pt 0; padding: 1pt 9pt 7pt; border-left: 2pt solid #79ad93; background: #f5f8f5 }
-figure h3 { margin-top: 7pt }
-figcaption { font-size: 8pt }
-.bar, .band { display: grid; grid-template-columns: 35% 1fr 40pt; align-items: center; gap: 8pt; margin: 3pt 0; font-size: 8pt }
-.bar > div, .track { height: 7pt; background: #deebe2; position: relative }
-.bar i { display: block; background: #36836a; height: 100% }
-.track i, .track b { position: absolute; background: #48836f; height: 2pt; top: 2.5pt }
-.track b { height: 6pt; width: 6pt; border-radius: 50%; top: .5pt; transform: translateX(-50%); background: #17453e }
+html, body { margin: 0; padding: 0 }
+body { font: 8.6pt/1.4 Inter, "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif; color: #141A33; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+h1, h2, h3, h4, p, dl, dd, ul { margin: 0; padding: 0 }
+.muted { color: #9AA3B2 }
+.note { font-size: 7pt; color: #6B7280; margin-top: 1.6mm }
+
+/* pages */
+.page { width: 210mm; min-height: 284mm; position: relative; break-after: page; overflow: hidden }
+.page:last-child { break-after: auto }
+.inner { padding: 7mm 14mm 4mm }
+.block { margin-bottom: 6mm; break-inside: avoid }
+.block > h3, .figure > h3, h3.lead { font-size: 11.5pt; font-weight: 700; margin-bottom: 3mm }
+h3 .cont { font-size: 7.5pt; font-weight: 500; color: #9AA3B2; margin-left: 1.5mm }
+h4.lbl { font-size: 9pt; font-weight: 700; margin-bottom: 2.4mm }
+
+/* header bands */
+.band { position: relative; padding: 8mm 14mm 0; overflow: hidden }
+.band.open { height: 66mm }
+.band.mid { height: 38mm }
+.band.mid h1 { font-size: 26pt; margin-top: 3mm }
+.band h1 { font-size: 29pt; line-height: 1.1; font-weight: 700; letter-spacing: -.4pt; margin-top: 5mm; max-width: 112mm }
+.band .lede { color: #4B5563; font-size: 8.6pt; margin-top: 2.6mm; max-width: 100mm }
+.band .motif { position: absolute; right: 12mm; bottom: 0; width: 74mm; height: 52mm }
+.band.slim { height: 14mm; padding: 0 14mm; display: flex; align-items: center; gap: 2.6mm }
+.slim .sep { width: .35mm; height: 4.4mm; background: #9AA3B2 }
+.slim .crumb { font-weight: 600; font-size: 8.6pt }
+.brand { display: inline-flex; align-items: center; gap: 1.8mm; font-weight: 800; color: #2B54D6; font-size: 13pt; letter-spacing: -.2pt }
+.brand svg { width: 6.4mm; height: 6.4mm }
+.brand small { color: #6B7280; font-weight: 500; font-size: 7.6pt; letter-spacing: .1pt; margin-left: .6mm }
+
+/* cover */
+.cover .cover-top { position: relative; height: 172mm }
+.cover-art { position: absolute; inset: 0; width: 100%; height: 100% }
+.cover-brand { position: absolute; top: 12mm; left: 14mm }
+.cover-text { padding: 8mm 18mm 0 }
+.eyebrow { color: #2B54D6; font-size: 14pt; font-weight: 500 }
+.eyebrow b { font-weight: 700 }
+.cover h1 { font-size: 34pt; font-weight: 700; letter-spacing: -.6pt; margin: 2mm 0 4mm }
+.period { font-size: 11pt; font-weight: 600; margin-bottom: 5mm }
+.cover dl { display: grid; grid-template-columns: 30mm 1fr; row-gap: 3mm; font-size: 9.6pt }
+.cover dt { color: #6B7280 }
+.cover dd { font-weight: 500 }
+
+/* contents */
+.contents .inner { padding-top: 20mm }
+.contents h1 { font-size: 34pt; font-weight: 700; letter-spacing: -.6pt; margin-bottom: 10mm }
+.toc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14mm; row-gap: 8mm }
+.entry b { font-size: 15pt; font-weight: 700 }
+.entry h4 { font-size: 10.4pt; font-weight: 700; margin: 1mm 0 1.2mm }
+.entry p { color: #8A93A3; font-size: 8.4pt }
+.exec { margin-top: 12mm; background: #F4F7FD; border-radius: 3mm; padding: 6mm 7mm; break-inside: avoid }
+.exec h4 { font-size: 10pt; margin-bottom: 2mm }
+.exec p { font-size: 9.6pt; line-height: 1.55; white-space: pre-line }
+.details { display: grid; grid-template-columns: 38mm 1fr; row-gap: 1.4mm; margin-top: 7mm; font-size: 8pt }
+.details dt { color: #8A93A3 }
+
+/* cards, tiles, stats */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 5mm }
+.grid2 > * { min-width: 0 }
+.grid2.h62 > .card { min-height: 62mm }
+.grid2.h64 > .card { height: 64mm; overflow: hidden }
+.grid2.h76 > .card { height: 76mm; overflow: hidden }
+.grid2.top { margin-top: 6mm }
+.card { border: .3mm solid #DCE1EA; border-radius: 3mm; padding: 4mm; background: #fff; break-inside: avoid }
+.card > h4 { font-size: 9pt; font-weight: 700; margin-bottom: 3mm }
+.chart-card { padding-bottom: 2mm }
+.kicker { font-size: 6.8pt; color: #9AA3B2; margin-bottom: 2mm }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm }
+.tile { border-radius: 2.6mm; padding: 3.6mm 3.6mm 3mm; min-height: 28mm }
+.tile .tl { display: flex; align-items: center; gap: 1.6mm; font-size: 8pt; color: #374151 }
+.tile .tl svg { width: 4.6mm; height: 4.6mm; color: #2B54D6 }
+.tile .tv { font-size: 16pt; font-weight: 700; margin-top: 2.4mm }
+.tile small { display: block; color: #6B7280; font-size: 6.8pt; margin-top: .6mm }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm }
+.stat { border: .3mm solid #DCE1EA; border-radius: 3mm; padding: 4mm 5mm; min-height: 19mm }
+.stat span { display: block; color: #4B5563; font-size: 8.4pt }
+.stat b { display: block; font-size: 14pt; font-weight: 700; margin-top: 1.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.stat em { display: block; font-style: normal; color: #6B7280; font-size: 7.4pt }
+.empty { border: .3mm dashed #CBD2DE; border-radius: 3mm; padding: 6mm; color: #6B7280; font-size: 8.4pt; text-align: center; background: #FAFBFD }
+
+/* charts */
+svg.chart { display: block; width: 100%; height: auto }
+svg .tick { fill: #4B5563; font: 11px Inter, "Segoe UI", "Noto Sans", Arial, sans-serif }
+svg .axis { fill: #374151; font: 12px Inter, "Segoe UI", "Noto Sans", Arial, sans-serif }
+svg .val { fill: #374151; font: 600 10px Inter, "Segoe UI", "Noto Sans", Arial, sans-serif }
+svg .tag { fill: #141A33; font: 700 13px Inter, "Segoe UI", "Noto Sans", Arial, sans-serif }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 2.4mm 5mm; font-size: 7.6pt; color: #374151; margin: 1.6mm 0 2mm }
+.legend i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.3mm }
+.figure { border: .3mm solid #DCE1EA; border-radius: 3mm; padding: 4mm 5mm 2mm }
+.hbar { display: grid; grid-template-columns: 1fr 13mm 11mm; grid-template-rows: auto 2mm; column-gap: 1.4mm; align-items: center; margin-bottom: 3mm }
+.hbar .name { grid-column: 1 / -1; font-size: 7.6pt; margin-bottom: .6mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.hbar .track { height: 1.8mm; background: transparent }
+.hbar .track i, .tri .track i { display: block; height: 100%; border-radius: 1mm }
+.hbar b { font-size: 7.6pt; text-align: right }
+.hbar em { font-style: normal; font-size: 7pt; color: #9AA3B2 }
+.tri { margin-top: 2.4mm }
+.tri .name { font-size: 7.6pt; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: .6mm }
+.tri .line { display: grid; grid-template-columns: 1fr 19mm; align-items: center; column-gap: 1.6mm; height: 3mm }
+.tri .track { height: 1.6mm }
+.tri b { font-size: 6.8pt; font-weight: 600; color: #374151 }
+.card .legend { justify-content: flex-start; margin-top: 0 }
+.chips { display: flex; flex-wrap: wrap; gap: 2mm 1.6mm }
+.chips span { border-radius: 5mm; padding: 1.1mm 2.6mm; font-size: 7.4pt; white-space: nowrap }
+.chips em { font-style: normal; color: #6B7280; font-size: 6.8pt; margin-left: .6mm }
+.donut { display: grid; grid-template-columns: 34mm 1fr; align-items: center; gap: 4mm }
+.donut svg { width: 34mm; height: 34mm }
+.donut ul { list-style: none; font-size: 7.4pt }
+.donut li { display: grid; grid-template-columns: 2.4mm 1fr auto 12mm; align-items: center; gap: 1.4mm; margin: 1.1mm 0 }
+.donut li i { width: 2mm; height: 2mm; border-radius: 50% }
+.donut li em { font-style: normal; color: #9AA3B2; text-align: right }
+.treemap { display: flex; gap: 1.2mm; height: 52mm }
+.tm-tall .treemap { height: 62mm }
+.tcol { display: flex; flex-direction: column; gap: 1.2mm; min-width: 0 }
+.tcell { border-radius: 1.6mm; padding: 2.4mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 0; overflow: hidden }
+.tcell b { font-size: 7.8pt }
+.tcell span { font-size: 7pt; color: #4B5563; margin-top: .6mm }
+
+/* tables */
+table { border-collapse: collapse; width: 100% }
+table.data { table-layout: fixed; font-size: 7.8pt }
+table.data th { text-align: left; font-weight: 600; color: #374151; padding: 0 2.2mm 1.8mm; height: 9mm; vertical-align: bottom; border-bottom: .3mm solid #E3E7EE; font-size: 7.4pt }
+table.data td { padding: 0 2.2mm; height: 8mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+table.data tbody tr:nth-child(odd) { background: #F5F7FB }
+table.data td:first-child { font-weight: 600 }
+table.data .num { text-align: right }
+table.data.wrap td { white-space: normal; height: auto; padding: 2mm 2.2mm; overflow-wrap: anywhere; vertical-align: top }
+table.data.wrap td:first-child { font-weight: 600 }
+table.mini { font-size: 7.6pt }
+table.mini th { text-align: left; font-weight: 500; color: #9AA3B2; font-size: 7pt; padding: 0 1mm 1.6mm }
+table.mini td { padding: 1.7mm 1mm; border-top: .3mm solid #EEF1F5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50mm }
+table.mini .num { text-align: right }
+table.matrix { table-layout: fixed; font-size: 7.6pt }
+table.matrix th { font-weight: 600; padding: 1.6mm 1.2mm; text-align: center }
+table.matrix tbody th { text-align: left; font-size: 7.4pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+table.matrix td { border: .6mm solid #fff; height: 13mm; padding: 1.4mm 1.8mm; vertical-align: top; background: #F5F7FB }
+table.matrix td b { display: block; font-size: 7.8pt }
+table.matrix td small { display: block; text-align: right; color: #4B5563; font-size: 6.6pt; margin-top: 1.4mm }
+table.matrix td.none { background: #FAFBFD }
