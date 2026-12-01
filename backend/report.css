@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+body { font: 10pt/1.4 system-ui, sans-serif; color: #193331; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+h1, h2, h3, figure, .headline, .facts, tr { break-inside: avoid }
+h2, h3 { break-after: avoid }
+h1, h2, h3, p, figure { margin: 0 }
+h1 { font: 55pt/0.98 Georgia, serif; letter-spacing: -2pt; padding-top: 26pt; padding-bottom: 14pt }
+h2 { font: 25pt/1.2 Georgia, serif }
+h3 { font: bold 14pt/1.25 Georgia, serif; margin: 16pt 0 5pt }
+p, figcaption { color: #425551; margin-bottom: 7pt; font-size: 9pt }
+.cover { background: #17453e; padding: 23pt 25pt; color: #fff; border-top: 6pt solid #8bd4af }
+.cover p, .brand span { color: #d0e6da }
+.cover h2 { font-size: 20pt }
+.brand { font-size: 12pt; font-weight: 700; letter-spacing: 2pt }
+.brand span { font-size: 8pt; letter-spacing: 1.5pt }
+.facts { display: grid; grid-template-columns: 105pt 1fr; border-top: 1px solid #609082; margin-top: 14pt; padding-top: 10pt; gap: 3pt; font-size: 8pt }
+.chapter { break-before: page; color: #184e43; border-bottom: 2pt solid #6ba58a; padding: 0 0 9pt; margin-bottom: 12pt }
+.headline { background: #e7f2e9; display: flex; align-items: center; gap: 12pt; padding: 10pt 14pt }
+.headline strong { font: 32pt Georgia, serif }
+.summary { color: #223c35; font: 12pt/1.45 Georgia, serif; white-space: pre-line; padding: 12pt 0 0 }
+ol { columns: 2; padding-left: 20pt; font-size: 9pt; color: #355d50 }
+table { border-collapse: collapse; width: 100%; font-size: 8.1pt; }
+thead { display: table-header-group }
+th, td { text-align: left; padding: 5pt 4pt; overflow-wrap: anywhere; vertical-align: top; border-bottom: .5pt solid #d0ded7 }
+th { background: #234b42; color: white; font-size: 7.5pt }
+tbody tr:nth-child(even) { background: #f0f5f1 }
+.status { margin-left: 4pt; font: 8pt system-ui, sans-serif; color: #52675c }
+svg { display: block; width: 100%; height: auto }
+svg text { fill: #384f43; font: 10px system-ui, sans-serif }
+figure { margin: 14pt 0; padding: 1pt 9pt 7pt; border-left: 2pt solid #79ad93; background: #f5f8f5 }
+figure h3 { margin-top: 7pt }
+figcaption { font-size: 8pt }
+.bar, .band { display: grid; grid-template-columns: 35% 1fr 40pt; align-items: center; gap: 8pt; margin: 3pt 0; font-size: 8pt }
+.bar > div, .track { height: 7pt; background: #deebe2; position: relative }
+.bar i { display: block; background: #36836a; height: 100% }
+.track i, .track b { position: absolute; background: #48836f; height: 2pt; top: 2.5pt }
+.track b { height: 6pt; width: 6pt; border-radius: 50%; top: .5pt; transform: translateX(-50%); background: #17453e }

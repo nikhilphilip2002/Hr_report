@@ -1,0 +1,16 @@
+FROM docker.io/library/node:24-bookworm-slim AS printer
+WORKDIR /print
+COPY package*.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+FROM docker.io/library/python:3.13-slim-bookworm
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends chromium fonts-liberation fonts-noto-core && rm -rf /var/lib/apt/lists/*
+COPY --from=printer /usr/local/bin/node /usr/local/bin/node
+COPY --from=printer /print/node_modules ./node_modules
+COPY pyproject.toml ./
+RUN python -c "import tomllib;print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" > /tmp/requirements.txt && pip install --no-cache-dir -r /tmp/requirements.txt
+COPY . ./backend/
+RUN useradd -m analyst && mkdir -p /data && chown analyst:analyst /data
+ENV SQLITE_PATH=/data/hr-report.sqlite3 CHROMIUM_PATH=/usr/bin/chromium PYTHONDONTWRITEBYTECODE=1
+USER analyst
+CMD ["python","-m","uvicorn","backend.app:app","--host","0.0.0.0","--port","8000","--no-access-log"]

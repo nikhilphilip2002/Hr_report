@@ -1,0 +1,23 @@
+{
+  "name": "aroha-talent-report",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "next start",
+    "dev": "next dev"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

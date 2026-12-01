@@ -1,0 +1,23 @@
+name: aroha-talent
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Containerfile
+    env_file: .env
+    environment:
+      SQLITE_PATH: /data/hr-report.sqlite3
+    volumes:
+      - talent_data:/data
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Containerfile
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+volumes:
+  talent_data:

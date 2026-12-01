@@ -1,0 +1,19 @@
+[project]
+name = "aroha-talent-api"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.162.2",
+    "httpx==0.28.1",
+    "openpyxl==3.1.5",
+    "pydantic==2.14.3",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2",
+    "pytest",
+    "ruff",
+    "ty",
+]

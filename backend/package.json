@@ -1,0 +1,14 @@
+{
+  "name": "aroha-report-print",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

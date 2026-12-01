@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+.venv
+__pycache__
+tests
+*.sqlite*
+*.tsbuildinfo
+.pytest_cache
+.ruff_cache
